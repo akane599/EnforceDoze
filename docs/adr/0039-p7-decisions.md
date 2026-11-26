@@ -35,6 +35,13 @@ P7 asks for:
   - It never uses an emulator that is already running.
   - It shuts down only an emulator it started.
   - P1–P4 predated these rules and reused a running `ed-api37`. Now they do not.
+- **The project's own AVD is gone; a later run uses an API 37 AVD that exists on akane-linux** (the
+  owner, 2026-11-26). This changes ADR 0021's "an AVD of its own".
+  - `ed-api37` was missing from akane-linux that day. A new one was made for a rerun, and the owner
+    then called the run off and had the AVD deleted.
+  - The suite takes the AVD's name (`--avd`) and shuts down only the emulator it started. It stops
+    before building when the AVD is missing or the disk is too full to boot it (Q16).
+  - The green rerun of the suite is put off until the owner asks for it.
 - **The release asset is always named `EnforceDoze.apk`** (SPEC 12.6: a stable name, so Obtainium
   can track it). The version is in the release tag and the APK's `versionName`.
 - **`versionCode` is `major × 10000 + minor × 100 + patch`**, so 1.0.0 is 10000. Every release then

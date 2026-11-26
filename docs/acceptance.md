@@ -141,7 +141,7 @@ another run. A box stays open until its evidence exists.
   - First run (2026-11-16): 1090 s in all, under the 1200 s limit. Every phase passed except one P3
     check: the night counted one wakeup of the app's own. That was the system's held-back post of the
     engine's notification, now fixed (ADR 0039). P4's waits have since been cut by about 75 s.
-  - Open: the green rerun. akane-linux lacks the disk space to boot the AVD (Q16).
+  - Open: the green rerun, put off by the owner on 2026-11-26 (ADR 0039, Q16).
 - [x] **GPL-3.0 kept, upstream authors credited in `NOTICE` and the About screen.**
   - `LICENSE`, `NOTICE`, `LicenceAssetTest`, and the Settings credits golden (`SettingsScreenshotTest`).
 - [ ] **Signed 1.0.0 on the fork's Releases with a stable asset name; `README`, `automation.md`,

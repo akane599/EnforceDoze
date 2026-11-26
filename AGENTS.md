@@ -48,7 +48,7 @@ to the owner once the SPEC 15 checklist is done (ADR 0023).
 | Node | Role | Rule |
 | --- | --- | --- |
 | `build-server` | Agent, builds, JVM tests, CI pushes | Always |
-| `akane-linux` | Emulator: the project's own AVD `ed-api37` (API 37 only, ADR 0021) | When `tailscale status` shows it online |
+| `akane-linux` | Emulator: an API 37 AVD the owner names (API 37 only, ADR 0021, 0039) | When `tailscale status` shows it online |
 | `sm-s938b` (Galaxy S25 Ultra) | One UI behaviour, real nights | Ask first; batch into planned sessions |
 
 - **build-server:** `~/.gradle` is a symlink to a shared 50 GB volume (`/mnt/HC_Volume_*`); check
@@ -56,9 +56,9 @@ to the owner once the SPEC 15 checklist is done (ADR 0023).
   A local adb server already listens on 5037, so do not forward 5037: run adb on akane-linux through
   `ssh akane-linux` (or forward to another port and set `ADB_SERVER_SOCKET=tcp:localhost:<port>`).
 - **akane-linux** (the owner's daily PC, KVM): SDK at `~/Android/Sdk`, adb at
-  `~/Android/Sdk/platform-tools/adb`. Use only `ed-api37`; the `pixel-api*` AVDs belong to other
-  projects: never start, change or wipe them. One headless emulator at a time, shut down after
-  (`adb emu kill`). Start it with `nohup ~/Android/Sdk/emulator/emulator -avd ed-api37 -no-window
+  `~/Android/Sdk/platform-tools/adb`. `ed-api37` is deleted (owner, 2026-11-26); the next run uses an
+  API 37 AVD the owner names (`--avd`). Never start, change or wipe any other AVD. One headless emulator at a time, shut down after
+  (`adb emu kill`). Start it with `nohup ~/Android/Sdk/emulator/emulator -avd <avd> -no-window
   -no-audio -no-boot-anim -no-snapshot-save -gpu swiftshader_indirect &`. Its login shell is zsh: send scripts with
   `ssh akane-linux 'bash -s' <<'EOF'` and give every `adb shell` call `</dev/null`.
 - **Phone:** it runs the owner's own Doze setup (Tasker + Shizuku). Never change Doze or sensor
@@ -75,7 +75,7 @@ tools/ci/forbidden-calls.sh && tools/ci/module-graph.sh && tools/ci/permissions.
 ./gradlew updateLintBaseline                           # only when deleting upstream code shrinks it
 tools/ci/forbidden-calls.sh --update                   # same rule for its baseline
 tools/fixtures/capture.sh [-s SERIAL] [--walk] fixtures   # on akane-linux; --walk is emulator-only
-tools/emulator/suite.sh                                # every phase's emulator run on one boot, < 20 min
+tools/emulator/suite.sh [--avd NAME]                   # every phase's emulator run on one boot, < 20 min
 tools/release/build-release.sh                         # signed release APK; publishing is the owner's
 gh run list -R akane599/EnforceDoze --limit 5          # CI status
 ```

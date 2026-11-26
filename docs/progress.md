@@ -468,5 +468,8 @@ in under 20 minutes; the docs are written; a signed 1.0.0 is ready for the owner
   - The APK is built and verified, but not published: publishing is the owner's.
 - No backup or device transfer of the app's files (ADR 0039). Lint's backup and obsolete-folder
   warnings are gone with it.
-- Blocked: the green rerun of the suite. akane-linux has 9.2 GiB free, and the AVD needs 10 GB to boot
-  (Q16).
+- Put off by the owner (2026-11-26): the green rerun of the suite.
+  - A rerun started that day on a new `ed-api37`: P1 and P2 passed, and the owner called it off during
+    P3's night. Its partial evidence is not kept, and the P3 fix is still unchecked on the emulator.
+  - `ed-api37` is deleted. A later run uses an API 37 AVD that exists on akane-linux (ADR 0039, Q16).
+- The signed 1.0.0 APK went to the owner's phone by Taildrop on 2026-11-26. It is not published.

@@ -4,7 +4,7 @@
 #   suite-remote.sh check <avd>     exit 75 when akane-linux is busy, an emulator already runs, or the disk
 #                                   cannot hold <avd>'s data partition (the emulator refuses to boot then)
 #   suite-remote.sh start <avd>     the same checks, then boots <avd> detached and prints its serial
-#   suite-remote.sh stop <serial>   shuts down that emulator, the one start booted
+#   suite-remote.sh stop <serial> <avd>   shuts down that emulator, the one start booted, if it is <avd>
 set -uo pipefail
 A=$HOME/Android/Sdk/platform-tools/adb
 dir=$HOME/.cache/enforcedoze-suite
@@ -18,6 +18,10 @@ check() { # <avd>
   if "$A" devices </dev/null | grep -q '^emulator-'; then
     log "an emulator is already running; not touching it"
     exit 75
+  fi
+  if [[ ! -f $HOME/.android/avd/$avd.avd/config.ini ]]; then
+    log "the AVD $avd does not exist on this machine; name an API 37 AVD with --avd"
+    exit 1
   fi
   need=$(sed -n 's/^disk.dataPartition.size=\([0-9]*\)G$/\1/p' "$HOME/.android/avd/$avd.avd/config.ini")
   free=$(df -B1 --output=avail "$HOME" | tail -1)
@@ -44,11 +48,11 @@ case ${1:-} in
     echo "$serial"
     ;;
   stop)
-    serial=$2
+    serial=$2 avd=$3
     name=$("$A" -s "$serial" emu avd name </dev/null | head -1 | tr -d '\r')
-    [[ $name == ed-api37 ]] || { log "$serial is ${name:-gone}, not ed-api37; not touching it"; exit 0; }
+    [[ $name == "$avd" ]] || { log "$serial is ${name:-gone}, not $avd; not touching it"; exit 0; }
     log "shutting down $serial"
     "$A" -s "$serial" emu kill </dev/null >/dev/null
     ;;
-  *) echo "usage: suite-remote.sh check <avd> | start <avd> | stop <serial>" >&2; exit 2 ;;
+  *) echo "usage: suite-remote.sh check <avd> | start <avd> | stop <serial> <avd>" >&2; exit 2 ;;
 esac

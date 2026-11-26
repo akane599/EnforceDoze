@@ -44,7 +44,7 @@ status=$?
 set -e
 if ((status == 75)); then echo "akane-linux cannot run the suite now; nothing ran (exit 75)"; exit 75; fi
 ((status == 0)) || { echo "the suite's emulator did not start ($status)"; exit 1; }
-trap 'ssh akane-linux "bash $remote_dir/suite-remote.sh stop $serial" </dev/null' EXIT
+trap 'ssh akane-linux "bash $remote_dir/suite-remote.sh stop $serial '"'"'$avd'"'"'" </dev/null' EXIT
 export SUITE_SERIAL=$serial
 
 summary=$(mktemp)
