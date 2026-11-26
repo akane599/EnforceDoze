@@ -59,6 +59,16 @@ Non-blocking questions for the owner. Each states the default in use, so work co
   - **The recommender does not tell nights with extras apart.** *Default:* left as is, since every
     profile gets the same help.
 
+- **Q17. Root without Shizuku or Sui (libsu) cannot be turned on from the app.**
+  - SPEC 4.1 names three sources for T3: Shizuku as root, Sui, or libsu. The first two work. For
+    libsu the privilege layer is there (`RootWorkerBinder`, `DozeRootService`,
+    `PrivilegeController.requestRoot`), but no screen calls `requestRoot`, so a phone rooted with
+    Magisk or KernelSU and no Shizuku or Sui stays at T0 or T1.
+  - It has never run on a device: the emulator has no `su` for apps, and the owner's phone is not
+    rooted. Only JVM tests with a fake gateway cover it.
+  - *Default:* left unwired in 1.0.0. The README names only Shizuku as root and Sui for T3. Wiring it
+    needs an onboarding option and a rooted phone to check it on; say if it should be built.
+
 ## Answered
 
 - **Q2. Name (SPEC 16.3 item 1).** *Answer 2026-11-16:* "EnforceDoze" stays (ADR 0032).
